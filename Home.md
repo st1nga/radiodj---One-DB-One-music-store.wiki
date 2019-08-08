@@ -15,6 +15,9 @@ This is also on 1.8.2 version of radiodj as we don't like the latest versions
 I have broken the changes down into smaller sections some can be done standalone some rely on other changes being made.
 
 Database alterations
+
 Proxysql install
+
 Proxysql setup
+
 Radiodj changes
