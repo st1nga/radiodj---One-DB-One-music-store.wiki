@@ -15,7 +15,6 @@ The biggest issue is to stop radiodj from updating the database when radiodj is 
 This is also on 1.8.2 version of radiodj as we don't like the latest versions
 
 I have broken the changes down into smaller sections some can be done standalone some rely on other changes being made.
-
 [Database alterations](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Database-alterations)
 
 [Proxysql install](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install)
@@ -23,3 +22,10 @@ I have broken the changes down into smaller sections some can be done standalone
 [Proxysql setup](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-setup)
 
 [Radiodj changes](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Radiodj-changes)
+
+Whilst you don't need to run on such large servers I found that the tower we were running on did not have enough grunt to work, it was a hand my down and did not have too much memory. I found that the proliant G7 servers whilst getting a little bit old did come with a lot of memory, disk and 4 NIC's than can be channel bonded together giving greater throughput, also being able to set the track store to raid10 gave us redundancy in case of failure.
+
+The database is on one G7 server with sas 10k disks, this also runs zoneminder and a few other odd bits, redis for openob, openob and does silence detection.
+
+The second G7 has bigger slower sata disks for tracks and document store, also stores backups of database and tracks.
+
