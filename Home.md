@@ -14,10 +14,10 @@ This is also on 1.8.2 version of radiodj as we don't like the latest versions
 
 I have broken the changes down into smaller sections some can be done standalone some rely on other changes being made.
 
-Database alterations
+[Database alterations](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Database-alterations)
 
-Proxysql install
+[Proxysql install](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install
 
-[Proxysql setup](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install)
+[Proxysql setup](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-setup)
 
-Radiodj changes
+[Radiodj changes](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Radiodj-changes)
