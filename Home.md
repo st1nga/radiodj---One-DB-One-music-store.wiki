@@ -18,6 +18,6 @@ Database alterations
 
 Proxysql install
 
-[Proxysql setup](full-URL-of-wiki-page)
+[Proxysql setup](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install)
 
 Radiodj changes
