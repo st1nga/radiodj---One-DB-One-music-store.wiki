@@ -15,6 +15,7 @@ The biggest issue is to stop radiodj from updating the database when radiodj is 
 This is also on 1.8.2 version of radiodj as we don't like the latest versions
 
 I have broken the changes down into smaller sections some can be done standalone some rely on other changes being made.
+
 [Database alterations](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Database-alterations)
 
 [Proxysql install](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install)
@@ -29,3 +30,4 @@ The database is on one G7 server with sas 10k disks, this also runs zoneminder a
 
 The second G7 has bigger slower sata disks for tracks and document store, also stores backups of database and tracks.
 
+![IMG_20190529_134411](https://user-images.githubusercontent.com/13226598/62675922-9b8a0180-b9db-11e9-8835-13e1b9e34bf6.jpg)
