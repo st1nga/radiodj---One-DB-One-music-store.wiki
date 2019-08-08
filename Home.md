@@ -18,6 +18,6 @@ Database alterations
 
 Proxysql install
 
-Proxysql setup
+[Proxysql setup](full-URL-of-wiki-page)
 
 Radiodj changes
