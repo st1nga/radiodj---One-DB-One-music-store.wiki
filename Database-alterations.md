@@ -9,6 +9,32 @@ Grant access to the database for each of you new users:
 
     grant all on ?db?.* to '?username?'@'?hostname?';
 
+## queuelist
+
+This table keeps track of what RDJ is playing in the rotation, it does not keep track of the order :-(.  
+Since we now have 2 or more RDJs on one database we need to keep track of each instance.  
+### Changes
+* Added column `user`.
+* Made column `user` an index
+* Change the table type to `memory` for speed, it is not a large table and will fit in memory quite easily.  
+
+    legato Fri Aug  9 07:04:31 2019 [radiodj]: show create table queuelist\G
+    *************************** 1. row ***************************
+           Table: queuelist
+    Create Table: CREATE TABLE `queuelist` (
+      `ID` int(11) NOT NULL AUTO_INCREMENT,
+      `songID` int(11) NOT NULL DEFAULT '0',
+      `artist` varchar(250) NOT NULL,
+      `swID` int(11) NOT NULL DEFAULT '-1',
+      `swPlay` double(11,5) NOT NULL DEFAULT '0.00000',
+      `vtID` int(11) NOT NULL DEFAULT '-1',
+      `vtPlay` double(11,5) NOT NULL DEFAULT '0.00000',
+      `user` varchar(255) DEFAULT NULL,
+      PRIMARY KEY (`ID`),
+      KEY `k_user` (`user`)
+    ) ENGINE=MEMORY AUTO_INCREMENT=22531547 DEFAULT CHARSET=utf8 COMMENT='12'
+    1 row in set (0.00 sec)
+
 ## active_studio
 
 This table tracks which studio is active.  
