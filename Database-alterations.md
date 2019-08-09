@@ -11,8 +11,8 @@ Grant access to the database for each of you new users:
 
 ## history
 
-* Add column `user`. `alter table history add column user varchar(255) default null`
-* Add column `songID`. `alter table history add column songID int(11) default null`
+* Add column `user`. `alter table history add column user varchar(255) default null;`
+* Add column `songID`. `alter table history add column songID int(11) default null;`
 
 The `user` column is to keep track of which instance of RDJ played the track.  
 The column `songID` is added so you can link back to the `song` table.
@@ -54,7 +54,7 @@ Since we now have 2 or more RDJs on one database we need to keep track of each i
 
 ### Changes
 
-* Added column `user`. `alter table queuelist add column user varchar(255)`
+* Added column `user`. `alter table queuelist add column user varchar(255);`
 * Made column `user` an index. `alter table queuelist --stuff--`
 * Change the table type to `memory` for speed. `alter table queuelist ---stuff---`
 
