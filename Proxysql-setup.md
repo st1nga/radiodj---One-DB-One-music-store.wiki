@@ -20,3 +20,40 @@ You need to create a user for each instance of RDJ, in a previous step we create
 Fo each user that you have previously created in the database do the same here:
 
     INSERT INTO mysql_users(username,password) VALUES ('?username?','?password?');
+
+Now save this to disk with:
+
+    SAVE MYSQL USERS TO DISK;
+
+To make `proxysql` use the change you have made:
+
+    LOAD MYSQL USERS TO RUNTIME;
+
+We now need to tell proxysql where that actual mysql/mariadb server is, this is done with:
+
+    insert into mysql_servers (hostname) VALUES ('?ip address?');
+
+?ip address? is the ip address of the host that is running mysql
+
+match_digest  
+re_modifiers  
+replace_pattern  
+cache_ttl  
+error_msg  
+log  
+apply  
+
+select rule_id, active, match_pattern, match_digest, re_modifiers, replace_pattern, cache_ttl, error_msg, error_msg, log, apply from mysql_query_rules\G
+
+    /*Create a logging rule to log every sql that passes through here, active=0 means it is disabled*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, match_digest, re_modifiers, log) values (1, 0, '.*', '.', 1);
+    /*Create a logging rule to log update queries, active =1 means is is active*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, log) values (2, 1, 'update', 'CASELESS', 1);
+    /*Change the dreadful count row query into a select from a table that holds the row count, updated via cron*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (10, 1, '^TRUNCATE `queuelist`', 'CASELESS', 'delete from queuelist where user=user()';
+    /*Add current user on insert*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (20, 1, 'LEFT JOIN `queuelist` ON', 'CASELESS', 'LEFT JOIN `queuelist` ON user = user() and');
+    /*Add user when we insert to the querylist table ???I believe??? working from memory*/
+     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (30, 1, 'SET `songID`', 'CASELESS,GLOBAL', 'set user=user(), `songid`'
+
+NOT COMPLETE MORE TO COME
