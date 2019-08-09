@@ -114,7 +114,7 @@ This table is used to tell RDJ the number of rows in the database and does not n
 ## Stored procedure `UpdateTracks`
 
 I have been hacking on this for awhile, so you may need to do research. I have removed all the stuff that we don't need to speed it up and make it simpler.  
-The big change is to get the user that is executing the SQL and the row from the active studio, then we can tell if the instance that is executing the SQL is actually on the air.  
+The big change is to get the user that is executing the SQL and the latest row from the table `active_studio`, then we can tell if the instance that is executing the SQL is actually on the air.  
 Alter the `history` table insert to add `user` and `songID`.  
 Removed the delete from the `history` table, better to do that once a night from `cron`, we don't bother.
  
