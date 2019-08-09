@@ -18,7 +18,8 @@ I have broken the changes down into smaller sections some can be done standalone
 
 [Database alterations](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Database-alterations)
 
-[Proxysql install](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-install)
+Proxysql install  
+Not going to explain this, just get it installed, plenty of help else where on the net for this.
 
 [Proxysql setup](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Proxysql-setup)
 
