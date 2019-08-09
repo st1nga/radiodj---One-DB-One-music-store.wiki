@@ -27,6 +27,21 @@ There is another project I have that uses a kramer switcher to switch the audio 
      ) ENGINE=InnoDB AUTO_INCREMENT=694 DEFAULT CHARSET=utf8mb4
      1 row in set (0.01 sec)
 
+## song_row_count
+This table is just to make things go faster, full table scanning is not a good idea and if you move away from MYISAM to InnoDB, which you should do really, then to get the number of rows in a table it needs to read every row in the table.  
+If you don't move to InnoDB then you don't get row locking and any update will lock the whole table.  
+If none of this makes any sense then just trust me that InnoDB is better :-).
+
+This table is used to tell RDJ the number of rows in the database and does not need to be calculated everythime you do something, it is plain wasteful, We run a cronjob once a day to count the number of rows and update this table.
+
+    legato Fri Aug  9 06:57:09 2019 [radiodj]: show create table song_row_count\G
+    *************************** 1. row ***************************
+           Table: song_row_count
+    Create Table: CREATE TABLE `song_row_count` (
+      `rows` int(11) DEFAULT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    1 row in set (0.00 sec)
+
 # Tables not actually required to be altered/added as part of this project but are useful for other things.
 
 ## songs_extra
