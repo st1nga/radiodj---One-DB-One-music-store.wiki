@@ -11,7 +11,7 @@ Grant access to the database for each of you new users:
 
 ## history
 
-* Add column `user`. `alter table history add column user varchar(255) default null
+* Add column `user`. `alter table history add column user varchar(255) default null`
 * Add column `songID`. `alter table history add column songID int(11) default null`
 
 The `user` column is to keep track of which instance of RDJ played the track.  
