@@ -1,16 +1,62 @@
+## Create New Users
+To allow to track the which RDJ is active I create a unique user for each instance of RDJ. The function user() gives the currently logon user and so we can determine which instance of RadioDJ is executing the SQL.
+
+So create your users using:
+
+    create user ?username? identified by '?password?';
+
+Grant access to the database for each of you new users:
+
+    grant all on ?db?.* to '?username?'@'?hostname?';
+
 ## active_studio
 
-This table tracks which studio is active.
-We need this so that RDJ does not update the database if it not actually on the air.
+This table tracks which studio is active.  
+This is required to keep track of the RDJ that is really active, so that RDJ does not update the database if it not actually on the air.  
+There is another project I have that uses a kramer switcher to switch the audio source.
 
-> legato Fri Aug  9 06:19:26 2019 [radiodj]: show create table active_studio\G
-> *************************** 1. row ***************************
->        Table: active_studio
-> Create Table: CREATE TABLE `active_studio` (
->   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
->   `ts` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
->   `studio` varchar(10) NOT NULL,
->   `source` varchar(50) DEFAULT NULL,
->   PRIMARY KEY (`id`)
-> ) ENGINE=InnoDB AUTO_INCREMENT=694 DEFAULT CHARSET=utf8mb4
-> 1 row in set (0.01 sec)
+    legato Fri Aug  9 06:19:26 2019 [radiodj]: show create table active_studio\G  
+    *************************** 1. row ***************************`
+        Table: active_studio
+     Create Table: CREATE TABLE `active_studio` (
+       `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+       `ts` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+       `studio` varchar(10) NOT NULL,
+       `source` varchar(50) DEFAULT NULL,
+       PRIMARY KEY (`id`)
+     ) ENGINE=InnoDB AUTO_INCREMENT=694 DEFAULT CHARSET=utf8mb4
+     1 row in set (0.01 sec)
+
+# Tables not actually required to be altered/added as part of this project but are useful for other things.
+
+## songs_extra
+This table is used as part of the Number 1s at one, at CoastFM we play number ones from across the ages at 1pm.
+
+
+    legato Fri Aug  9 06:19:32 2019 [radiodj]: show create table songs_extra\G
+    *************************** 1. row ***************************
+           Table: songs_extra
+    Create Table: CREATE TABLE `songs_extra` (
+      `song_id` int(11) NOT NULL,
+      `year_made_number_1` smallint(6) DEFAULT NULL,
+      PRIMARY KEY (`song_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    1 row in set (0.00 sec)
+
+## song_type
+Because I grew tired of looking this up...
+
+    legato Fri Aug  9 06:52:27 2019 [radiodj]: show create table song_type\G
+    *************************** 1. row ***************************
+           Table: song_type
+    Create Table: CREATE TABLE `song_type` (
+      `id` int(11) NOT NULL,
+      `name` varchar(255) NOT NULL,
+      PRIMARY KEY (`id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    1 row in set (0.00 sec)
+
+and here is the data to insert:
+
+    INSERT INTO `song_type` VALUES (0,'Music'),(1,'Jingle'),(2,'Sweeper'),(3,'Voiceover'),(4,'Commercial'),(5,'InternetStream'),(6,'Other'),(7,'VDF'),(8,'Podcast'),(9,'Request'),(10,'News'),(11,'PlaylistEvent'),(12,'FileByDate'),(13,'NewestFromFolder'),(14,'Teaser');
+    /*!40000 ALTER TABLE `song_type` ENABLE KEYS */;
