@@ -17,3 +17,6 @@ You can noe use `admin_proxysql` to manage `proxysql`
 ## Create users
 You need to create a user for each instance of RDJ, in a previous step we created a user in the databaase for each instance of RDJ that runs, you need to create the user here as well.
 
+Fo each user that you have previously created in the database do the same here:
+
+    INSERT INTO mysql_users(username,password) VALUES ('?username?','?password?');
