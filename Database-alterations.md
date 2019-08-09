@@ -59,4 +59,3 @@ Because I grew tired of looking this up...
 and here is the data to insert:
 
     INSERT INTO `song_type` VALUES (0,'Music'),(1,'Jingle'),(2,'Sweeper'),(3,'Voiceover'),(4,'Commercial'),(5,'InternetStream'),(6,'Other'),(7,'VDF'),(8,'Podcast'),(9,'Request'),(10,'News'),(11,'PlaylistEvent'),(12,'FileByDate'),(13,'NewestFromFolder'),(14,'Teaser');
-    /*!40000 ALTER TABLE `song_type` ENABLE KEYS */;
