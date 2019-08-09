@@ -9,14 +9,57 @@ Grant access to the database for each of you new users:
 
     grant all on ?db?.* to '?username?'@'?hostname?';
 
+## history
+
+* Add column `user`. `alter table history add column user varchar(255) default null
+* Add column `songID`. `alter table history add column songID int(11) default null`
+
+The `user` column is to keep track of which instance of RDJ played the track.  
+The column `songID` is added so you can link back to the `song` table.
+
+    legato Fri Aug  9 07:22:45 2019 [radiodj]: show create table history\G
+    *************************** 1. row ***************************
+           Table: history
+    Create Table: CREATE TABLE `history` (
+      `ID` int(11) NOT NULL AUTO_INCREMENT,
+      `date_played` datetime DEFAULT '2002-01-01 00:00:01',
+      `song_type` tinyint(2) NOT NULL,
+      `id_subcat` int(11) NOT NULL,
+      `id_genre` int(11) NOT NULL,
+      `duration` double(11,5) NOT NULL,
+      `artist` varchar(255) NOT NULL,
+      `original_artist` varchar(255) NOT NULL,
+      `title` varchar(255) NOT NULL,
+      `album` varchar(255) NOT NULL,
+      `composer` varchar(255) NOT NULL,
+      `year` varchar(4) NOT NULL DEFAULT '1900',
+      `track_no` smallint(6) NOT NULL DEFAULT '0',
+      `disc_no` smallint(6) NOT NULL DEFAULT '0',
+      `publisher` varchar(255) NOT NULL,
+      `copyright` varchar(255) NOT NULL,
+      `isrc` varchar(255) NOT NULL,
+      `listeners` mediumint(9) DEFAULT NULL,
+      `user` varchar(255) DEFAULT NULL,
+      `songID` int(11) DEFAULT NULL,
+      PRIMARY KEY (`ID`),
+      KEY `artist` (`artist`),
+      KEY `title` (`title`),
+      KEY `date_played` (`date_played`)
+    ) ENGINE=MyISAM AUTO_INCREMENT=645479 DEFAULT CHARSET=utf8
+    1 row in set (0.00 sec)
 ## queuelist
 
 This table keeps track of what RDJ is playing in the rotation, it does not keep track of the order :-(.  
 Since we now have 2 or more RDJs on one database we need to keep track of each instance.  
+
 ### Changes
-* Added column `user`.
-* Made column `user` an index
-* Change the table type to `memory` for speed, it is not a large table and will fit in memory quite easily.  
+
+* Added column `user`. `alter table queuelist add column user varchar(255)`
+* Made column `user` an index. `alter table queuelist --stuff--`
+* Change the table type to `memory` for speed. `alter table queuelist ---stuff---`
+
+Changing the table memory will increase its speed RDJ only ever adds rows and deletes all the rows, the data will be lost in the event of a DB crash but since everything will be dead it does not matter,  it is not a large table and will fit in memory quite easily.
+
 
     legato Fri Aug  9 07:04:31 2019 [radiodj]: show create table queuelist\G
     *************************** 1. row ***************************
