@@ -55,8 +55,8 @@ Since we now have 2 or more RDJs on one database we need to keep track of each i
 ### Changes
 
 * Added column `user`. `alter table queuelist add column user varchar(255);`
-* Made column `user` an index. `alter table queuelist --stuff--`
-* Change the table type to `memory` for speed. `alter table queuelist ---stuff---`
+* Made column `user` an index. `alter table queuelist add index (user);`
+* Change the table type to `memory` for speed. `alter table queuelist engine=memory;`
 
 Changing the table memory will increase its speed RDJ only ever adds rows and deletes all the rows, the data will be lost in the event of a DB crash but since everything will be dead it does not matter,  it is not a large table and will fit in memory quite easily.
 
