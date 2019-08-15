@@ -37,13 +37,13 @@ We now need to tell proxysql where that actual mysql/mariadb server is, this is 
 
 ?ip address? is the ip address of the host that is running mysql
 
-match_digest  
-re_modifiers  
-replace_pattern  
-cache_ttl  
-error_msg  
-log  
-apply  
+Now save this to disk with:
+
+    SAVE MYSQL SERVERS USERS TO DISK;
+
+To make `proxysql` use the change you have made:
+
+    LOAD MYSQL SERVERS TO RUNTIME;
 
 select rule_id, active, match_pattern, match_digest, re_modifiers, replace_pattern, cache_ttl, error_msg, error_msg, log, apply from mysql_query_rules\G
 
@@ -75,3 +75,11 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
 
     /*Only update the track details if this RJD is really on the air*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (100, 1, "UPDATE `songs` SET `tartist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `tartist_played`=NOW() WHERE left(user(),3) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'"):
+
+Now save this to disk with:
+
+    save mysql query rules to disk;
+
+To make `proxysql` use the change you have made:
+
+    load mysql query rules to runtime;
