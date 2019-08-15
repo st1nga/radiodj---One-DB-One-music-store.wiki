@@ -54,6 +54,22 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
     /*Add current user on insert*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (20, 1, 'LEFT JOIN `queuelist` ON', 'CASELESS', 'LEFT JOIN `queuelist` ON user = user() and');
     /*Add user when we insert to the querylist table ???I believe??? working from memory*/
-     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (30, 1, 'SET `songID`', 'CASELESS,GLOBAL', 'set user=user(), `songid`'
+     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (30, 1, 'SET `songID`', 'CASELESS,GLOBAL', 'set user=user(), `songid`');
 
-NOT COMPLETE MORE TO COME
+    /*Stop RadioDJ from disabling track that it can't find, this is more useless than useful*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (40, 1, "^update songs set `enabled`=0 where `ID`=", "CASELESS", "Query not allowed");
+
+    /*Stop RadioDJ from disabling track that it can't find, this is more useless than useful*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (50, 1, '^UPDATE `songs` SET `enabled`='0' WHERE `ID`=", "CASELESS", "Query not allowed");
+
+    /*Cache the search feature, this reduces load on the DB*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, cache_ttl, apply) values (60, 1, "SELECT `ID`, `path`, `enabled`, `date_played`, `artist_played`, `start_date`, `end_date`, `cue_times`, `artist`, `title`, `album_art` FROM `songs` WHERE `enabled`='1' ORDER BY `artist` ASC LIMIT 0,[1,5]00", "CASELESS", 43200000, 1);
+
+    /*Remove the count track feature, it is either of date or huge load on the DB*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (80, 1, "^SELECT COUNT\( ID \) FROM `songs` WHERE `enabled`='1'$", "CASELESS", "select rows from song_row_count");
+
+    /*Only update the track details if this RJD is really on the air*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (90, 1, "UPDATE `songs` SET `artist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `artist_played`=NOW() WHERE left(user(),3) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'");
+
+    /*Only update the track details if this RJD is really on the air*/
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (100, 1, "UPDATE `songs` SET `tartist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `tartist_played`=NOW() WHERE left(user(),3) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'"):
