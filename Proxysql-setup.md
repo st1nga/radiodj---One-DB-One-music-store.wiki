@@ -2,6 +2,8 @@
 
 Add my config and explain what and why it is like this.
 
+I have configure proxysql to listen on port 6033 with the admin (mysql client) port on 6032, so to use the mysql client to connect you need to use port 6032 and RadioDJ needs to connect to port 6033.
+
 If you get here you have installed proxysql and know what it is all about, if not get it installed and have a quick read about what it does.
 
 We are going to use it to intercept all the sql that RDJ is executing and change the sql to fit our needs.
@@ -15,7 +17,7 @@ This connects to proxysql using the mysql client, we are running procysql on the
 You can now use `admin_proxysql` to manage `proxysql`
 
 ## Create users
-You need to create a user for each instance of RDJ, in a previous step we created a user in the databaase for each instance of RDJ that runs, you need to create the user here as well.
+You need to create a user for each instance of RDJ, in a previous step we created a user in the database for each instance of RDJ that runs, you need to create the user here as well.
 
 Fo each user that you have previously created in the database do the same here:
 
