@@ -2,6 +2,12 @@ Welcome to the radiodj - One DB, One music store wiki!
 
 I am going to attempt to document how to allow more than one copy of radiodj to use one DB and one music storage area.
 
+Please drop me a line if things don't work out. I am doing most of this from memory and I may have left a bit of two out, but I believe this should get everything up and running.  
+If you have problems you can revert back to your old method.
+
+There are several ways to get the database from your local windows PC to linux so I have not documented this.
+
+
 There are several things that are need to get this to work.
 The biggest issue is to stop radiodj from updating the database when radiodj is not actually active.
 
