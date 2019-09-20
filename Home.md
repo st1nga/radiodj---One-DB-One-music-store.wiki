@@ -5,27 +5,28 @@ I am going to attempt to document how to allow more than one copy of radiodj to 
 Please drop me a line if things don't work out. I am doing most of this from memory and I may have left a bit of two out, but I believe this should get everything up and running.  
 If you have problems you can revert back to your old method.
 
-There are several ways to get the database from your local windows PC to linux so I have not documented this.
+There are several ways to get the database from your local windows PC to Linux so I have not documented this.
 
-The biggest issue is to stop radiodj from updating the database when radiodj is not actually active.
-## Issues that this trys to resolve.
-You can run RadioDJ without any of this but two copies of Radiodj pointing to one database cause undesirable issue.
-There is an option in Radiodj so that you one copy is active (IE playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
-* Your have more than 1 studio, at coastfm we have two studios, one sustaining service and one (currently) OB unit.
+The biggest issue is to stop RadioDJ from updating the database when RadioDJ is not actually active.
+
+## Issues that this try's to resolve.
+You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause undesirable issues.
+There is an option in RadioDJ so that you one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
+* Your have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
 * If all of this points to one DB then the DB is updated by all copies of RDJ, not ideal
 * Really only one copy of RDJ is live on air and that is what we want to track.
-* Take the issue of when a track is played, with only one copy of RDJ updating tha DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
+* Take the issue of when a track is played, with only one copy of RDJ updating the DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
 * If you pay per track played (some people have this I believe) then how do you identify which studio was actually on air.
 ## Background
 * Running Debian on Proliant G7 servers
-* Mariadb for the database on a linux server.
-* The music/tracks are stored on a linux server running samba.
-* Proxysql to alter the sql that Radiodj sends to the database.
+* Mariadb for the database on a Linux server.
+* The music/tracks are stored on a Linux server running samba.
+* Proxysql to alter the sql that RadioDJ sends to the database.
 * I have also altered some of the tables in the base Radiodj store and added a few tables.
 
-This is also on 1.8.2 version of radiodj as we don't like the latest versions
+This is also on 1.8.2 version of RadioDJ as we don't like the latest versions
 
-I have broken the changes down into smaller sections some can be done standalone some rely on other changes being made.
+I have broken the changes down into smaller sections some can be done stand-alone some rely on other changes being made.
 
 [Database alterations](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Database-alterations)
 
