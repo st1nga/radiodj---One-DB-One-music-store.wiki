@@ -11,12 +11,16 @@ The biggest issue is to stop RadioDJ from updating the database when RadioDJ is 
 
 ## Issues that this try's to resolve.
 You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause undesirable issues.
-There is an option in RadioDJ so that you one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
-* Your have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
-* If all of this points to one DB then the DB is updated by all copies of RDJ, not ideal
+
+There is an option in RadioDJ so that only one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
+* You have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
+* If all of this points to one DB then the DB is updated by all copies of RDJ, not ideal.
 * Really only one copy of RDJ is live on air and that is what we want to track.
 * Take the issue of when a track is played, with only one copy of RDJ updating the DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
-* If you pay per track played (some people have this I believe) then how do you identify which studio was actually on air.
+* If you pay per track played (some people have this I believe) then how do you identify which studio was actually on air and so incurs a charge.
+
+I also have https://github.com/st1nga/kramer_control which switches studios and logs to a databse so we know which copy of RDJ is actually live.
+ 
 ## Background
 * Running Debian on Proliant G7 servers
 * Mariadb for the database on a Linux server.
