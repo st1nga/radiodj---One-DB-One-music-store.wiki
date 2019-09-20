@@ -7,10 +7,15 @@ If you have problems you can revert back to your old method.
 
 There are several ways to get the database from your local windows PC to linux so I have not documented this.
 
-
-There are several things that are need to get this to work.
 The biggest issue is to stop radiodj from updating the database when radiodj is not actually active.
-
+## Issues that this trys to resolve.
+You can run RadioDJ without any of this but two copies of Radiodj pointing to one database cause undesirable issue.
+There is an option in Radiodj so that you one copy is active (IE playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
+* Your have more than 1 studio, at coastfm we have two studios, one sustaining service and one (currently) OB unit.
+* If all of this points to one DB then the DB is updated by all copies of RDJ, not ideal
+* Really only one copy of RDJ is live on air and that is what we want to track.
+* Take the issue of when a track is played, with only one copy of RDJ updating tha DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
+* If you pay per track played (some people have this I believe) then how do you identify which studio was actually on air.
 ## Background
 * Running Debian on Proliant G7 servers
 * Mariadb for the database on a linux server.
