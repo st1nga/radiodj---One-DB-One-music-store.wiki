@@ -19,7 +19,7 @@ There is an option in RadioDJ so that only one copy is active (I.E. playing live
 * Take the issue of when a track is played, with only one copy of RDJ updating the DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
 * If you pay per track played (some people have this I believe) then how do you identify which studio was actually on air and so incurs a charge.
 
-I also have https://github.com/st1nga/kramer_control which switches studios and logs to a databse so we know which copy of RDJ is actually live.
+I also have https://github.com/st1nga/kramer_control which switches studios and logs to a database so we know which copy of RDJ is actually live.
  
 ## Background
 * Running Debian on Proliant G7 servers
