@@ -118,7 +118,7 @@ The big change is to get the user that is executing the SQL and the latest row f
 Alter the `history` table insert to add `user` and `songID`.  
 Removed the delete from the `history` table, better to do that once a night from `cron`, we don't bother.
 
-[UpdateTracks.sql](https://github.com/st1nga/radiodj---One-DB-One-music-store/blob/master/UpdateTracks.sq)
+[UpdateTracks.sql](https://github.com/st1nga/radiodj---One-DB-One-music-store/blob/master/UpdateTracks.sql)
  
     DELIMITER ;;
     CREATE or replace DEFINER=`radiodj`@`%` PROCEDURE `UpdateTracks`(IN trackID INT, IN tType INT, IN curListeners INT, IN 
