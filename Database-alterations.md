@@ -120,7 +120,7 @@ Removed the delete from the `history` table, better to do that once a night from
 
 [UpdateTracks.sql](https://github.com/st1nga/radiodj---One-DB-One-music-store/blob/master/UpdateTracks.sql)
 
-# Tables not actually required to be altered/added as part of this project but are useful for other things.
+## Tables not actually required to be altered/added as part of this project but are useful for other things.
 
 ## songs_extra
 This table is used as part of the Number 1s at one, at CoastFM we play number ones from across the ages at 1pm.
