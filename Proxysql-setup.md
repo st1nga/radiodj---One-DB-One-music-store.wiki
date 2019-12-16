@@ -60,9 +60,9 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
 
     /*Stop RadioDJ from disabling track that it can't find, this is more useless than useful*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (40, 1, "^update songs set `enabled`=0 where `ID`=", "CASELESS", "Query not allowed");
-
-    /*Stop RadioDJ from disabling track that it can't find, this is more useless than useful*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (50, 1, '^UPDATE `songs` SET `enabled`='0' WHERE `ID`=", "CASELESS", "Query not allowed");
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (110, 1, "^UPDATE `songs` SET `enabled` = 0 WHERE `ID` = ", "CASELESS", "Query not allowed");
+
 
     /*Cache the search feature, this reduces load on the DB*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, cache_ttl, apply) values (60, 1, "SELECT `ID`, `path`, `enabled`, `date_played`, `artist_played`, `start_date`, `end_date`, `cue_times`, `artist`, `title`, `album_art` FROM `songs` WHERE `enabled`='1' ORDER BY `artist` ASC LIMIT 0,[1,5]00", "CASELESS", 43200000, 1);
