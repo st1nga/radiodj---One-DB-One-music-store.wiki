@@ -43,6 +43,7 @@ The column `active` is added so that we can tell if the studio was on air.
       `listeners` mediumint(9) DEFAULT NULL,
       `user` varchar(255) DEFAULT NULL,
       `songID` int(11) DEFAULT NULL,
+      `active` int(1) NOT NULL DEFAULT '0',
       PRIMARY KEY (`ID`),
       KEY `artist` (`artist`),
       KEY `title` (`title`),
