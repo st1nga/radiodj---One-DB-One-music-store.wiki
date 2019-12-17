@@ -1,5 +1,5 @@
 ## Create New Users
-To allow to track the which RDJ is active I create a unique user for each instance of RDJ. The function user() gives the currently logon user and so we can determine which instance of RadioDJ is executing the SQL.
+To allow to track the which RadioDJ is active I create a unique user for each instance of RadioDJ. The function user() gives the currently logon user and so we can determine which instance of RadioDJ is executing the SQL.
 
 So create your users using:
 
