@@ -51,7 +51,8 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
     insert into mysql_query_rules (rule_id, active, match_pattern, match_digest, re_modifiers, log) values (1, 0, '.*', '.', 1);
     /*Create a logging rule to log update queries, active =1 means is is active*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, log) values (2, 1, 'update', 'CASELESS', 1);
-    /*Change the dreadful count row query into a select from a table that holds the row count, updated via cron*/
+
+    /*Can't truncate anymore so make it a delete*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (10, 1, '^TRUNCATE `queuelist`', 'CASELESS', 'delete from queuelist where user=user()';
     /*Add current user on insert*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (20, 1, 'LEFT JOIN `queuelist` ON', 'CASELESS', 'LEFT JOIN `queuelist` ON user = user() and');
