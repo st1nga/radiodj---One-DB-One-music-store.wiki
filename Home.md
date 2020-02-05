@@ -11,6 +11,7 @@ The biggest issue is to stop RadioDJ from updating the database when RadioDJ is 
 
 ## Issues that this tries to resolve.
 There is an option in RadioDJ so that only one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work.
+
 You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause the following undesirable issues.
 
 * You have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
