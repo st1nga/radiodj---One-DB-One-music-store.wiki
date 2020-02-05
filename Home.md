@@ -10,9 +10,9 @@ There are several ways to get the database from your local windows PC to Linux s
 The biggest issue is to stop RadioDJ from updating the database when RadioDJ is not actually active.
 
 ## Issues that this tries to resolve.
-You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause undesirable issues.
+There is an option in RadioDJ so that only one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work.
+You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause the following undesirable issues.
 
-There is an option in RadioDJ so that only one copy is active (I.E. playing live) and the other(s) are doing some sort of maintenance work, issues with this are...
 * You have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
 * If all of this points to one DB then the DB is updated by all copies of RadioDJ, not ideal.
 * Really only one copy of RadioDJ is live on air and that is what we want to track.
