@@ -53,11 +53,11 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, log) values (2, 1, 'update', 'CASELESS', 1);
 
     /*Can't truncate anymore so make it a delete*/
-    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (10, 1, '^TRUNCATE `queuelist`', 'CASELESS', 'delete from queuelist where user=user()';
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (10, 1, '^TRUNCATE `queuelist`', 'CASELESS', "delete from queuelist where user = left(user(), instr(user(), '@') - 1)";
     /*Add current user on insert*/
-    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (20, 1, 'LEFT JOIN `queuelist` ON', 'CASELESS', 'LEFT JOIN `queuelist` ON user = user() and');
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (20, 1, 'LEFT JOIN `queuelist` ON', 'CASELESS', "LEFT JOIN `queuelist` ON user = left(user(), instr(user(), '@') - 1) and");
     /*Add user when we insert to the querylist table ???I believe??? working from memory*/
-     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (30, 1, 'SET `songID`', 'CASELESS,GLOBAL', 'set user=user(), `songid`');
+     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (30, 1, 'SET `songID`', "set user = left(user(), instr(user(), '@') - 1), `songid`");
 
     /*Stop RadioDJ from disabling track that it can't find, this is more useless than useful*/
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, error_msg) values (40, 1, "^update songs set `enabled`=0 where `ID`=", "CASELESS", "Query not allowed");
@@ -72,10 +72,10 @@ select rule_id, active, match_pattern, match_digest, re_modifiers, replace_patte
     insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (80, 1, "^SELECT COUNT\( ID \) FROM `songs` WHERE `enabled`='1'$", "CASELESS", "select rows from song_row_count");
 
     /*Only update the track details if this RJD is really on the air*/
-    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (90, 1, "UPDATE `songs` SET `artist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `artist_played`=NOW() WHERE left(user(),3) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'");
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (90, 1, "UPDATE `songs` SET `artist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `artist_played`= NOW() WHERE left(user(), instr(user(), '@') - 1) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'");
 
     /*Only update the track details if this RJD is really on the air*/
-    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (100, 1, "UPDATE `songs` SET `tartist_played`=NOW\(\) WHERE `artist` LIKE '%(.*)%'", "GLOBAL", "UPDATE `songs` SET `tartist_played`=NOW() WHERE left(user(),3) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'"):
+    insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) insert (100, 1, "UPDATE `songs` SET `tartist_played`=NOW() WHERE left(user(), instr(user(), '@') - 1) = (select studio from active_studio order by id desc limit 1) and `artist` = '\1'"):
 
 Now save this to disk with:
 
