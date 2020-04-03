@@ -42,7 +42,7 @@ Not going to explain this, just get it installed, plenty of help else where on t
 
 [Radiodj changes](https://github.com/st1nga/radiodj---One-DB-One-music-store/wiki/Radiodj-changes)
 
-Whilst you don't need to run on such large servers I found that the tower we were running on did not have enough grunt to work, it was a hand me down and did not have enough memory. I found that the HP Proliant G7 servers whilst getting a little bit old did come with a lot of memory, disk and 4 NIC's than can be channel bonded together giving greater throughput, also being able to set the track store to raid10 gave us redundancy in case of failure.
+Whilst you don't need to run on such large servers I found that the tower we were running on did not have enough grunt to work, it was a hand me down and did not have enough memory. I found that the HP Proliant G7 servers whilst getting a little bit old did come with a lot of memory, disk and 4 NIC's that can be channel bonded together giving greater throughput, also being able to set the track store to raid10 gave us redundancy in case of failure.
 
 The database is on one G7 server with sas 10k disks, this also runs zoneminder and a few other odd bits, redis for openob, openob and does silence detection using silentjack.
 
