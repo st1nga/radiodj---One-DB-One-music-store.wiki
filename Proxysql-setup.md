@@ -39,7 +39,7 @@ We now need to tell proxysql where that actual mysql/mariadb server is, this is 
 
 Now save this to disk with:
 
-    SAVE MYSQL SERVERS USERS TO DISK;
+    SAVE MYSQL SERVERS TO DISK;
 
 To make `proxysql` use the change you have made:
 
