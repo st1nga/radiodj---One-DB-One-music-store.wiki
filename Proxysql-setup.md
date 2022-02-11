@@ -114,6 +114,10 @@ insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, err
 delete from mysql_query_rules where rule_id = 120;
 insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (120, 1, "^UPDATE `songs` SET `date_played`=NOW\(\) WHERE `ID`=(.*)", "CASELESS", "UPDATE `songs` SET `date_played`=NOW() WHERE active_studio() and `ID`=\1");
 
+/*130 added retired test*/
+delete from mysql_query_rules where rule_id = 130;
+insert into mysql_query_rules (rule_id, active, match_pattern, re_modifiers, replace_pattern) values (130, 1, " ORDER BY `songs`.`date_played` ASC, RAND() LIMIT 1", "CASELESS", " and song_retired(songs.id) ORDER BY `songs`.`date_played` ASC, RAND() LIMIT 1");
+
 /*Make rules active*/
 load mysql query rules to runtime;
 /*Now save rules to disk*/
