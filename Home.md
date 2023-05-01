@@ -14,7 +14,7 @@ There is an option in RadioDJ so that only one copy is active (I.E. playing live
 
 You can run RadioDJ without any of this but two copies of RadioDJ pointing to one database cause the following undesirable issues.
 
-* You have more than 1 studio, at CoastFM we have two studios, one sustaining service and one (currently) OB unit.
+* You have more than 1 studio, at CoastFM we have two studios, one sustaining service, one OB unit and 7 remote studios (due to covid) and a test unit in another country.
 * If all of this points to one DB then the DB is updated by all copies of RadioDJ, not ideal.
 * Really only one copy of RadioDJ is live on air and that is what we want to track.
 * Take the issue of when a track is played, with only one copy of RadioDJ updating the DB all is good, add more to the mix and you 'burn' through your tracks quicker, even though you have not actually played them live.
